@@ -867,6 +867,12 @@ export type Test<U> = U extends (arg: {
   ? I
   : never;
     `,
+    // https://github.com/typescript-eslint/typescript-eslint/issues/6253
+    `
+export type Test<T> = T extends (T extends unknown ? infer I : never)
+  ? I
+  : never;
+    `,
     // https://github.com/typescript-eslint/typescript-eslint/issues/2455
     {
       code: `
